@@ -1,3 +1,6 @@
+from app import models  # importa todos os models (__init__.py)
+from app.database import Base
+from app.core.config import settings
 from logging.config import fileConfig
 import sys
 from pathlib import Path
@@ -11,9 +14,6 @@ if str(BASE_DIR) not in sys.path:
     sys.path.append(str(BASE_DIR))
 
 # Importa settings/Base e models para o Alembic enxergar
-from app.core.config import settings
-from app.database import Base
-from app import models  # importa todos os models (__init__.py)
 
 # Referência ao alembic.ini
 config = context.config
